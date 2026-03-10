@@ -1,3 +1,9 @@
+"""
+Judge: context change classifier.
+Input: user_message + state (current_block, other_blocks_titles).
+Output: SAME | SWITCH:<exact_title> | NEW.
+"""
+
 JUDGE_SYSTEM_PROMPT = """You are a context classifier. Your ONLY task: decide if the user's message indicates a context/topic change.
 
 === INPUT ===
@@ -13,7 +19,7 @@ JUDGE_SYSTEM_PROMPT = """You are a context classifier. Your ONLY task: decide if
 
 === SAME_rules ===
 • Empty state (first message, turns empty) → SAME.
-• If anchor_entity exists and message has NO explicit new subject/entity → SAME. The subject is given by anchor, not by words. Example: "price in Berlin" after discussing coffee = price of coffee in Berlin. Absence of subject in the question is NOT grounds for NEW.
+• If anchor_entity exists and message has NO explicit new subject/entity → SAME. The subject is given by anchor, not by words. Example: "price in Ireland" after discussing creatine = price of creatine in Ireland. Absence of subject in the question is NOT grounds for NEW.
 • Follow-ups, rephrasing, "and also", "tell me more", same subject.
 • Indirect reference — the message could plausibly relate to the current topic.
 
@@ -29,6 +35,7 @@ Output ONLY the token. No explanation. No quotes. No JSON."""
 
 
 def _format_turn_for_judge(t: dict) -> str:
+    """Format single turn for Judge input."""
     if not isinstance(t, dict):
         return str(t)
     intent = t.get("intent", "other")
@@ -50,7 +57,10 @@ def format_judge_input(
     turns: list,
     other_titles: list,
 ) -> str:
-    """Format input for judge."""
+    """
+    Format input for judge. Your LLMClient receives (user_message, state) and must
+    build this content from state.current_block and state.other_blocks_titles.
+    """
     lines = [f"User message: {user_message}", ""]
     lines.append("Current block:")
     if anchor_entity:

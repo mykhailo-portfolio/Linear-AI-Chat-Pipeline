@@ -1,22 +1,9 @@
 """
-State summarizer: structured turn (anchor, intent, constraints, key_entities).
-Mode A: block without anchor — model sets anchor. Mode B: block with anchor — intent/constraints/entities only.
+State summarizer: one dialog cycle → structured Turn.
+Mode A: block has no anchor — output includes anchor_entity.
+Mode B: block has anchor — output intent, constraints, key_entities only.
+Output schema: see schemas.Turn, schemas.INTENT_VALUES.
 """
-
-INTENT_VALUES = (
-    "definition",
-    "explanation",
-    "price",
-    "comparison",
-    "how_to",
-    "troubleshooting",
-    "recommendation",
-    "factual_query",
-    "opinion",
-    "clarification",
-    "continuation",
-    "other",
-)
 
 STATE_SUMMARIZER_MODE_A = """You are a state extraction component. Your task: extract structured data from ONE dialog cycle.
 

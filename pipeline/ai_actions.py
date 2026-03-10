@@ -15,6 +15,7 @@ from .config import (
     ROUTER_ENABLED,
 )
 from .post_process import process_response
+from .prompts.router_prompt import format_rules_for_prompt, get_router_system_prompt
 from .router import build_signature_from_rules, load_rules, resolve_selected_rules
 from .router_schemas import RequestSignature, RuleMatch, RouterResult
 from .schemas import AIInput, AIResult, PipelineServices, Session
@@ -135,8 +136,6 @@ async def process_with_ai(
         selected_rules: list = []
         if ROUTER_ENABLED:
             all_rules = load_rules()
-            from .prompts.router_prompt import format_rules_for_prompt, get_router_system_prompt
-
             router_system = get_router_system_prompt(format_rules_for_prompt(all_rules))
             router_data, _ = await services.llm_client.route_request(
                 prompt=prompt,

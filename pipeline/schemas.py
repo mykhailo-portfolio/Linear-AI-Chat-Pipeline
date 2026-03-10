@@ -3,9 +3,45 @@ Input/output and session types. [ADAPTATION] get_session, save_context are your 
 """
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Protocol
+from typing import Any, Dict, List, Optional, Protocol, TypedDict
 
 from .channel_config import CHANNEL_TG, ChannelConfig
+
+
+# --- Core data contracts (Judge, Summarizer, State) ---
+
+INTENT_VALUES = (
+    "definition",
+    "explanation",
+    "price",
+    "comparison",
+    "how_to",
+    "troubleshooting",
+    "recommendation",
+    "factual_query",
+    "opinion",
+    "clarification",
+    "continuation",
+    "other",
+)
+
+
+class Turn(TypedDict, total=False):
+    """
+    Structured turn from summarize_turn. One dialog cycle compressed.
+    anchor_entity: only in mode A (block has no anchor yet).
+    """
+
+    intent: str  # one of INTENT_VALUES
+    constraints: Dict[str, Optional[str]]  # {"location": ..., "timeframe": ...}
+    key_entities: List[str]  # 5-10 terms preserving literal wording
+    anchor_entity: Optional[str]  # mode A only
+
+
+# Judge raw output: exactly one token.
+# SAME — same topic, no rotation
+# SWITCH:<exact_title> — return to past block, title must match other_blocks_titles
+# NEW — new topic, rotation to fresh block
 
 
 @dataclass
@@ -58,11 +94,20 @@ class Session:
 
 
 class LLMClient(Protocol):
-    """LLM contract. [ADAPTATION] Implement with your Gemini/OpenAI client."""
+    """
+    LLM contract. [ADAPTATION] Implement with your client.
+    See CONTRACTS.md for input/output formats (Judge, Summarizer, Router).
+    """
 
     async def judge_context_change(
         self, user_message: str, state: dict, *, model: Optional[str] = None
-    ) -> tuple[bool, Optional[str], int]: ...
+    ) -> tuple[bool, Optional[str], int]:
+        """
+        Input: user_message, state (dict with current_block, other_blocks_titles).
+        Output: (context_changed, return_to_title, tokens).
+        LLM must return: SAME | SWITCH:<exact_title> | NEW. See prompts/judge_prompt.
+        """
+        ...
     async def summarize_turn(
         self,
         user_message: str,
@@ -71,7 +116,13 @@ class LLMClient(Protocol):
         media_description: Optional[str] = None,
         existing_anchor: Optional[str] = None,
         model: Optional[str] = None,
-    ) -> tuple[Dict[str, Any], Optional[str], int]: ...
+    ) -> tuple[Dict[str, Any], Optional[str], int]:
+        """
+        Input: user_message, ai_response, media_description, existing_anchor (None=mode A).
+        Output: (turn: Turn, new_anchor, tokens). turn → state.current_block.turns.
+        See prompts/state_summarizer_prompt for schema.
+        """
+        ...
     async def summarize_block_for_title(
         self, content: Any, *, existing_titles: Optional[List[str]] = None, model: Optional[str] = None
     ) -> tuple[Optional[str], int]: ...

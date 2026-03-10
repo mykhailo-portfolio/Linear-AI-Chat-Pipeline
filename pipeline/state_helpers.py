@@ -7,11 +7,12 @@ State format (JSON):
     "block_id": "b0",
     "block_title": null,
     "anchor_entity": null,
-    "turns": [{"intent": "...", "constraints": {...}, "key_entities": [...]}]
+    "turns": [Turn, ...]
   },
   "other_blocks_titles": ["..."],
-  "other_blocks_history": {"b0": {"title": "...", "turns": [...]}}
+  "other_blocks_history": {"b0": {"title": "...", "turns": [...], "anchor_entity": ...}}
 }
+Turn schema: schemas.Turn, schemas.INTENT_VALUES.
 """
 
 import json
@@ -19,21 +20,6 @@ import logging
 from typing import Any, Dict, List
 
 logger = logging.getLogger(__name__)
-
-INTENT_VALUES = (
-    "definition",
-    "explanation",
-    "price",
-    "comparison",
-    "how_to",
-    "troubleshooting",
-    "recommendation",
-    "factual_query",
-    "opinion",
-    "clarification",
-    "continuation",
-    "other",
-)
 
 
 def parse_state(raw: str | None) -> Dict[str, Any] | None:

@@ -54,17 +54,31 @@ On success: persist via `context_manager.update_context(**context_update_params)
 | **Post-process** | Built into `process_response`. Parameters from `channel_config`. |
 | **Error message** | `_error_message(exc)` in ai_actions: map API errors to user-facing text. |
 
+## Contracts
+
+See **[CONTRACTS.md](CONTRACTS.md)** — State, Turn, Judge, Summarizer, Router, Main. Input/output formats and data flow.
+
 ## Structure
 
-- **`ai_actions.py`** — `process_user_message`, `process_with_ai`, `validate_user_input`. Single entry, full flow.
-- **`context.py`** — `ContextManager`: prompt prep, rotation, update_context, record_error_tokens. Uses `save_context(session_id, updates)` instead of a repo.
-- **`state_helpers.py`** — State shape and helpers: `parse_state`, `initial_state`, `is_empty_session`, `state_to_prompt_main`, `format_block_for_title`, etc.
-- **`channel_config.py`** — `ChannelConfig`, presets (e.g. messenger, web). Limits, system prompt, citation rules.
-- **`router.py`** — Load rules, resolve selected rules, build `RequestSignature` (tool_ids, rules_block, extract_grounding).
-- **`post_process.py`** — Citations, normalize, escape, truncate. Uses `channel_config`.
-- **`schemas.py`** — `AIInput`, `AIResult`, `Session`, `LLMClient`, `PipelineServices`.
-- **`config.py`** — Constants (models, limits). [ADAPTATION] Override or pass from app.
-- **`prompts/`** — Judge, state summarizer (mode A/B), block title, session title, router, system prompt (messenger/web).
+```
+_portfolio/
+  pipeline/           # main package
+    ai_actions.py     # process_user_message, process_with_ai, validate_user_input
+    context.py        # ContextManager
+    state_helpers.py  # parse_state, initial_state, is_empty_session, etc.
+    channel_config.py # ChannelConfig, presets
+    router.py         # load rules, build RequestSignature
+    post_process.py   # citations, normalize, escape, truncate
+    schemas.py        # AIInput, AIResult, Session, LLMClient, PipelineServices
+    config.py         # constants (models, limits)
+    rules.json        # router rules
+    prompts/         # system_prompt, router_prompt, judge_prompt, state_summarizer_prompt
+    utils/            # citation_utils, grounding, html_escape, text_normalizer
+  requirements.txt
+  README.md
+```
+
+Import: `from _portfolio import process_user_message, AIInput, ...` or `from _portfolio.pipeline import ...`.
 
 ## Usage
 

@@ -1,20 +1,32 @@
 """
-Portfolio: full flow from message in to response out.
-Single entry point: process_user_message. [ADAPTATION] get_session, save_context, LLMClient.
+Portfolio: re-export from pipeline. Root stays minimal.
 """
 
-from .ai_actions import process_user_message, process_with_ai, validate_user_input
-from .channel_config import CHANNEL_TG, CHANNEL_WEB, ChannelConfig, get_channel_config
-from .config import (
+from .pipeline import (
+    process_user_message,
+    process_with_ai,
+    validate_user_input,
+    ContextManager,
+    AIInput,
+    AIResult,
+    INTENT_VALUES,
+    Session,
+    Turn,
+    LLMClient,
+    PipelineServices,
+    ChannelConfig,
+    CHANNEL_TG,
+    CHANNEL_WEB,
+    get_channel_config,
+    initial_state,
+    parse_state,
+    is_empty_session,
     AGENT_MODEL,
-    GOOGLE_SEARCH_GROUNDING,
-    ROUTER_ENABLED,
     SUMMARIZATION_MODEL,
     MAX_RESPONSE_SYMBOLS,
+    GOOGLE_SEARCH_GROUNDING,
+    ROUTER_ENABLED,
 )
-from .context import ContextManager
-from .schemas import AIInput, AIResult, Session, LLMClient, PipelineServices
-from .state_helpers import initial_state, parse_state, is_empty_session
 
 __all__ = [
     "process_user_message",
@@ -23,7 +35,9 @@ __all__ = [
     "ContextManager",
     "AIInput",
     "AIResult",
+    "INTENT_VALUES",
     "Session",
+    "Turn",
     "LLMClient",
     "PipelineServices",
     "ChannelConfig",

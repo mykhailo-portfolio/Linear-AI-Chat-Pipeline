@@ -11,7 +11,7 @@ from .router_schemas import RequestSignature, Rule, RuleMatch, RouterResult
 
 logger = logging.getLogger(__name__)
 
-RULES_PATH = Path(__file__).resolve().parent / "config" / "rules.json"
+RULES_PATH = Path(__file__).resolve().parent / "rules.json"
 ROUTER_RULES_LIMIT = 3
 DEFAULT_RULE_ID = "default"
 
@@ -44,7 +44,7 @@ def build_signature_from_rules(
 
 
 def load_rules() -> List[Rule]:
-    """Load rules from config/rules.json."""
+    """Load rules from rules.json."""
     try:
         data = json.loads(RULES_PATH.read_text(encoding="utf-8"))
     except Exception as e:

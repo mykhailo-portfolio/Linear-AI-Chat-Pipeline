@@ -1,0 +1,3 @@
+# Portfolio orchestrator: standard library only.
+# Real LLM calls go through your LLMClient implementation in the main project.
+# Empty file for consistency; when extracting to a separate repo you may add typing-extensions for Protocol on older Python.

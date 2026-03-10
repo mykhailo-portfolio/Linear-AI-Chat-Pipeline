@@ -1,0 +1,17 @@
+# Dump utility and output (local use only)
+dump_to_txt.py
+_portfolio_dump.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.mypy_cache/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

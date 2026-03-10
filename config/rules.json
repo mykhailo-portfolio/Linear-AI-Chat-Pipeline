@@ -1,0 +1,44 @@
+[
+  {
+    "id": "search",
+    "description": "Use web search when: prices, rates, news, current/fresh data, year or date specified, user asks to check online, time-sensitive, URL in question.",
+    "affects_signature": true,
+    "priority": 100
+  },
+  {
+    "id": "definition",
+    "description": "Give definition or explain concept when user asks what is X, define X, explain X.",
+    "affects_signature": false,
+    "priority": 50
+  },
+  {
+    "id": "reasoning",
+    "description": "Deep analysis when user asks why, compare, analyze, break down.",
+    "affects_signature": false,
+    "priority": 50
+  },
+  {
+    "id": "opinion",
+    "description": "Subjective opinion or advice when user asks what you think, recommend, suggest.",
+    "affects_signature": false,
+    "priority": 50
+  },
+  {
+    "id": "brief",
+    "description": "Short answer when user asks briefly, in one sentence, quick.",
+    "affects_signature": false,
+    "priority": 50
+  },
+  {
+    "id": "howto",
+    "description": "Step-by-step instruction when user asks how to, steps, guide.",
+    "affects_signature": false,
+    "priority": 50
+  },
+  {
+    "id": "default",
+    "description": "General: answer from knowledge, use search if needed for prices/news/current data. Answer to the point.",
+    "affects_signature": false,
+    "priority": 0
+  }
+]
